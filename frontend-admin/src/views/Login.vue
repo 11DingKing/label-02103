@@ -69,15 +69,7 @@
         </a-form-item>
       </a-form>
       
-      <div class="login-footer">
-        <div class="test-account">
-          <SafetyCertificateOutlined />
-          <span>测试账号:</span>
-          <code>admin</code>
-          <span>/</span>
-          <code>admin123</code>
-        </div>
-      </div>
+
     </div>
   </div>
 </template>
@@ -91,7 +83,6 @@ import {
   LockOutlined, 
   ThunderboltOutlined,
   LoginOutlined,
-  SafetyCertificateOutlined
 } from '@ant-design/icons-vue'
 import { useAuthStore } from '@/stores/auth'
 
