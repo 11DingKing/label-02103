@@ -2,7 +2,7 @@
   {
     "id": "admin001",
     "username": "admin",
-    "password": "$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH",
+    "password": "$2b$10$IsWt9sEQTtWzthEoPhdVJukwVXiUXrarY2Qy8cxK/KuD30nwYCpHi",
     "email": "admin@company.com",
     "phone": "13800138000",
     "role": "ADMIN",
@@ -13,7 +13,7 @@
   {
     "id": "user001",
     "username": "zhangsan",
-    "password": "$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi",
+    "password": "$2b$10$r1BcwH0f.TNkfBdRabcZ6edZ.Vuuyqsera19mM5kACPQ6mTJnaG6O",
     "email": "zhangsan@company.com",
     "phone": "13912345678",
     "role": "USER",
@@ -24,7 +24,7 @@
   {
     "id": "user002",
     "username": "lisi",
-    "password": "$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi",
+    "password": "$2b$10$r1BcwH0f.TNkfBdRabcZ6edZ.Vuuyqsera19mM5kACPQ6mTJnaG6O",
     "email": "lisi@company.com",
     "phone": "13887654321",
     "role": "USER",
@@ -35,7 +35,7 @@
   {
     "id": "user003",
     "username": "wangwu",
-    "password": "$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi",
+    "password": "$2b$10$r1BcwH0f.TNkfBdRabcZ6edZ.Vuuyqsera19mM5kACPQ6mTJnaG6O",
     "email": "wangwu@company.com",
     "phone": "13766668888",
     "role": "USER",
@@ -46,7 +46,7 @@
   {
     "id": "user004",
     "username": "zhaoliu",
-    "password": "$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi",
+    "password": "$2b$10$r1BcwH0f.TNkfBdRabcZ6edZ.Vuuyqsera19mM5kACPQ6mTJnaG6O",
     "email": "zhaoliu@company.com",
     "phone": "13655557777",
     "role": "ADMIN",
@@ -57,7 +57,7 @@
   {
     "id": "user005",
     "username": "sunqi",
-    "password": "$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi",
+    "password": "$2b$10$r1BcwH0f.TNkfBdRabcZ6edZ.Vuuyqsera19mM5kACPQ6mTJnaG6O",
     "email": "sunqi@company.com",
     "phone": "13544446666",
     "role": "USER",
