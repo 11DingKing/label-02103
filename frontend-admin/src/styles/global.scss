@@ -455,6 +455,33 @@ html, body, #app {
   }
 }
 
+// 表格 loading 动画增强
+.ant-spin-nested-loading > .ant-spin {
+  .ant-spin-dot {
+    font-size: 32px;
+    
+    .ant-spin-dot-item {
+      width: 14px;
+      height: 14px;
+      background-color: var(--primary-color);
+    }
+  }
+  
+  .ant-spin-text {
+    font-size: 14px;
+    color: var(--primary-color);
+    font-weight: 500;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+  }
+}
+
+.ant-spin-nested-loading > .ant-spin-spinning + .ant-spin-container {
+  opacity: 0.35;
+  filter: blur(1px);
+  transition: all 0.3s ease;
+}
+
 .ant-tag {
   border-radius: 6px;
   font-weight: 500;

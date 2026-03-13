@@ -45,7 +45,7 @@
       <a-table
         :columns="columns"
         :data-source="tableData"
-        :loading="loading"
+        :loading="{ spinning: loading, tip: '加载中...' }"
         :pagination="pagination"
         @change="handleTableChange"
         row-key="id"
@@ -141,14 +141,14 @@
         
         <a-row :gutter="16">
           <a-col :span="12">
-            <a-form-item label="价格 (元)" name="price" :class="{ 'required-field': !isEdit }">
+            <a-form-item label="价格 (元)" name="price" required>
               <a-input-number v-model:value="formState.price" :min="0.01" :precision="2" style="width: 100%" placeholder="0.00" size="large">
                 <template #prefix>¥</template>
               </a-input-number>
             </a-form-item>
           </a-col>
           <a-col :span="12">
-            <a-form-item label="库存" name="stock" :class="{ 'required-field': !isEdit }">
+            <a-form-item label="库存" name="stock" required>
               <a-input-number v-model:value="formState.stock" :min="0" style="width: 100%" placeholder="0" size="large" />
             </a-form-item>
           </a-col>
@@ -343,14 +343,14 @@ const handleSubmit = async () => {
   try {
     await formRef.value.validate()
     submitLoading.value = true
-    if (isEdit.value) { await productApi.update(editingId.value, formState); message.success('✅ 商品更新成功') }
-    else { await productApi.create(formState); message.success('🎉 商品创建成功') }
+    if (isEdit.value) { await productApi.update(editingId.value, formState); message.success('商品更新成功') }
+    else { await productApi.create(formState); message.success('商品创建成功') }
     modalVisible.value = false; loadData(); loadCategories()
   } catch (e) { if (!e.errorFields) console.error(e) }
   finally { submitLoading.value = false }
 }
 
-const handleDelete = async (id) => { await productApi.delete(id); message.success('🗑️ 商品已删除'); loadData(); loadCategories() }
+const handleDelete = async (id) => { await productApi.delete(id); message.success('商品已删除'); loadData(); loadCategories() }
 
 onMounted(() => { loadData(); loadCategories() })
 </script>
@@ -636,18 +636,6 @@ onMounted(() => { loadData(); loadCategories() })
 
 .product-form { 
   padding-top: 8px; 
-  
-  .required-field {
-    :deep(.ant-form-item-label > label::before) {
-      display: inline-block;
-      margin-right: 4px;
-      color: #ff4d4f;
-      font-size: 14px;
-      font-family: SimSun, sans-serif;
-      line-height: 1;
-      content: '*';
-    }
-  }
 }
 
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }

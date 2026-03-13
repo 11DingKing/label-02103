@@ -37,7 +37,7 @@
       <a-table
         :columns="columns"
         :data-source="tableData"
-        :loading="loading"
+        :loading="{ spinning: loading, tip: '加载中...' }"
         :pagination="pagination"
         @change="handleTableChange"
         row-key="id"
@@ -199,8 +199,8 @@ const handleSubmit = async () => {
   try {
     await formRef.value.validate()
     submitLoading.value = true
-    if (isEdit.value) { await categoryApi.update(editingId.value, formState); message.success('✅ 更新成功') }
-    else { await categoryApi.create(formState); message.success('🎉 创建成功') }
+    if (isEdit.value) { await categoryApi.update(editingId.value, formState); message.success('更新成功') }
+    else { await categoryApi.create(formState); message.success('创建成功') }
     modalVisible.value = false; loadData()
   } catch (e) { if (!e.errorFields) message.error(e.response?.data?.message || '操作失败') }
   finally { submitLoading.value = false }
@@ -209,7 +209,7 @@ const handleSubmit = async () => {
 const handleDelete = async (id) => {
   try {
     await categoryApi.delete(id)
-    message.success('🗑️ 删除成功')
+    message.success('删除成功')
     loadData()
   } catch (e) {
     message.error(e.response?.data?.message || '删除失败')

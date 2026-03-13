@@ -102,7 +102,7 @@ const handleLogin = async () => {
   try {
     await authStore.login(formState)
     message.success({
-      content: '🎉 登录成功，欢迎回来！',
+      content: '登录成功，欢迎回来',
       duration: 2,
       class: 'custom-message-success'
     })

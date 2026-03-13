@@ -37,7 +37,7 @@
       <a-table
         :columns="columns"
         :data-source="tableData"
-        :loading="loading"
+        :loading="{ spinning: loading, tip: '加载中...' }"
         :pagination="pagination"
         @change="handleTableChange"
         row-key="id"
@@ -123,7 +123,7 @@
           </a-input>
         </a-form-item>
         
-        <a-form-item label="密码" name="password" :class="{ 'required-field': !isEdit }">
+        <a-form-item label="密码" name="password" required>
           <a-input-password v-model:value="formState.password" :placeholder="isEdit ? '不修改请留空' : '请输入密码'" size="large">
             <template #prefix><LockOutlined /></template>
           </a-input-password>
@@ -131,14 +131,14 @@
         
         <a-row :gutter="16">
           <a-col :span="12">
-            <a-form-item label="邮箱" name="email">
+            <a-form-item label="邮箱" name="email" required>
               <a-input v-model:value="formState.email" placeholder="请输入邮箱" size="large">
                 <template #prefix><MailOutlined /></template>
               </a-input>
             </a-form-item>
           </a-col>
           <a-col :span="12">
-            <a-form-item label="手机号" name="phone">
+            <a-form-item label="手机号" name="phone" required>
               <a-input v-model:value="formState.phone" placeholder="请输入手机号" size="large">
                 <template #prefix><PhoneOutlined /></template>
               </a-input>
@@ -248,14 +248,14 @@ const handleSubmit = async () => {
     submitLoading.value = true
     const data = { ...formState }
     if (isEdit.value && !data.password) delete data.password
-    if (isEdit.value) { await userApi.update(editingId.value, data); message.success('✅ 更新成功') }
-    else { await userApi.create(data); message.success('🎉 创建成功') }
+    if (isEdit.value) { await userApi.update(editingId.value, data); message.success('更新成功') }
+    else { await userApi.create(data); message.success('创建成功') }
     modalVisible.value = false; loadData()
   } catch (e) { if (!e.errorFields) console.error(e) }
   finally { submitLoading.value = false }
 }
 
-const handleDelete = async (id) => { await userApi.delete(id); message.success('🗑️ 删除成功'); loadData() }
+const handleDelete = async (id) => { await userApi.delete(id); message.success('删除成功'); loadData() }
 
 onMounted(() => loadData())
 </script>
@@ -433,17 +433,5 @@ onMounted(() => loadData())
 
 .user-form { 
   padding-top: 8px; 
-  
-  .required-field {
-    :deep(.ant-form-item-label > label::before) {
-      display: inline-block;
-      margin-right: 4px;
-      color: #ff4d4f;
-      font-size: 14px;
-      font-family: SimSun, sans-serif;
-      line-height: 1;
-      content: '*';
-    }
-  }
 }
 </style>
