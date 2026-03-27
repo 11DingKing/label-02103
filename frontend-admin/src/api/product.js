@@ -23,5 +23,9 @@ export const productApi = {
   
   getCategories() {
     return request.get('/products/categories')
+  },
+  
+  batchUpdateStatus(data) {
+    return request.post('/products/batch-status', data)
   }
 }

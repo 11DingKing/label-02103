@@ -120,4 +120,19 @@ public class ProductService {
                 .sorted()
                 .collect(Collectors.toList());
     }
+
+    public int batchUpdateStatus(List<String> ids, String status) {
+        int updatedCount = 0;
+        for (String id : ids) {
+            Product product = productRepository.findById(id)
+                    .orElseThrow(() -> new BusinessException("商品不存在: " + id));
+            
+            product.setStatus(status);
+            product.setUpdatedAt(LocalDateTime.now());
+            productRepository.save(product);
+            updatedCount++;
+            log.info("更新商品状态成功: {} -> {}", product.getName(), status);
+        }
+        return updatedCount;
+    }
 }
