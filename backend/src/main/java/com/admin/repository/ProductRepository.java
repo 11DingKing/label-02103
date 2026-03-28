@@ -49,4 +49,10 @@ public class ProductRepository {
         return findAll().stream()
                 .anyMatch(p -> p.getName().equals(name) && !p.getId().equals(id));
     }
+
+    public List<Product> findAllById(List<String> ids) {
+        return findAll().stream()
+                .filter(p -> ids.contains(p.getId()))
+                .collect(java.util.stream.Collectors.toList());
+    }
 }
