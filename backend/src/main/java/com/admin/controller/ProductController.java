@@ -1,6 +1,7 @@
 package com.admin.controller;
 
 import com.admin.dto.ApiResponse;
+import com.admin.dto.BatchStatusDTO;
 import com.admin.dto.PageResult;
 import com.admin.dto.ProductDTO;
 import com.admin.entity.Product;
@@ -56,5 +57,11 @@ public class ProductController {
     public ApiResponse<List<String>> getCategories() {
         List<String> categories = productService.getCategories();
         return ApiResponse.success(categories);
+    }
+
+    @PostMapping("/batch-status")
+    public ApiResponse<Integer> batchUpdateStatus(@Valid @RequestBody BatchStatusDTO dto) {
+        int updatedCount = productService.batchUpdateStatus(dto.getIds(), dto.getStatus());
+        return ApiResponse.success("更新成功", updatedCount);
     }
 }
